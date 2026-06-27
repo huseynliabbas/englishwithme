@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaNova Academy — English Learning Platform</title>
+  <meta name="description" content="İngilis dili öyrənənlər üçün unitlər, dərslər, sınaq dərsləri və interaktiv öyrənmə platforması." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070A17;
+      --bg2: #10162D;
+      --text: #F7F8FF;
+      --muted: #A9B2CC;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface2: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, 0.16);
+      --primary: #8B5CF6;
+      --secondary: #06B6D4;
+      --accent: #22C55E;
+      --warning: #F59E0B;
+      --danger: #FB7185;
+      --shadow: 0 24px 90px rgba(0, 0, 0, 0.35);
+      --radius: 28px;
+    }
+
+    body.light {
+      --bg: #F5F7FB;
+      --bg2: #FFFFFF;
+      --text: #0B1020;
+      --muted: #596276;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface2: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 24px 80px rgba(20, 35, 80, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.28), transparent 32%),
+        radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), transparent 34%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .orb {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      filter: blur(90px);
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-a {
+      background: var(--primary);
+      top: 80px;
+      left: -120px;
+    }
+
+    .orb-b {
+      background: var(--secondary);
+      bottom: 30px;
+      right: -120px;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: linear-gradient(135deg, var(--surface), rgba(255, 255, 255, 0.045));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 10, 23, 0.55);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    body.light .navbar {
+      background: rgba(245, 247, 251, 0.75);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 20px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 16px 38px rgba(139, 92, 246, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 0;
+      outline: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-color: transparent;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn.small {
+      padding: 9px 13px;
+      font-size: 13px;
+    }
+
+    .btn.full {
+      width: 100%;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 16px;
+    }
+
+    .hero {
+      padding: 82px 0 46px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      color: #C4B5FD;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    body.light .kicker {
+      color: #6D28D9;
+      background: rgba(139, 92, 246, 0.10);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+      font-weight: 950;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #C4B5FD, #67E8F9, #86EFAC);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body.light .gradient-text {
+      background: linear-gradient(135deg, #7C3AED, #0891B2, #16A34A);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .searchbox {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 560px;
+    }
+
+    .searchbox span {
+      font-size: 20px;
+    }
+
+    .searchbox input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .searchbox input::placeholder {
+      color: var(--muted);
+    }
+
+    .hero-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background:
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.22), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.18), transparent 38%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .dashboard-top h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+
+    .dashboard-top p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .score-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background:
+        conic-gradient(var(--accent) var(--progress, 0%), rgba(255,255,255,0.12) 0);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .score-circle::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 999px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+    }
+
+    .score-circle strong {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+    }
+
+    .progress-line {
+      height: 11px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid var(--border);
+      margin: 20px 0 14px;
+    }
+
+    .progress-line span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--secondary), var(--primary));
+      border-radius: inherit;
+      transition: width 0.4s ease;
+    }
+
+    .today-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .today-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+    }
+
+    .today-item span:first-child {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .today-item strong {
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .link-btn {
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 0;
+      margin-top: 12px;
+      font-weight: 800;
+    }
+
+    .link-btn:hover {
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.7;
+      margin: 14px 0 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 24px;
+      min-height: 190px;
+      transition: 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(6,182,212,0.18));
+      border: 1px solid var(--border);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .feature-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-color: transparent;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .unit-card {
+      padding: 22px;
+      transition: 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 405px;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .unit-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #EDE9FE;
+      background: rgba(139, 92, 246, 0.17);
+      border: 1px solid rgba(139, 92, 246, 0.30);
+    }
+
+    body.light .tag {
+      color: #6D28D9;
+    }
+
+    .level {
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 12px;
+    }
+
+    .unit-card h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+    }
+
+    .unit-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      margin: 11px 0 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 15px;
+    }
+
+    .chip {
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 9px;
+      margin-top: auto;
+    }
+
+    .lesson-row {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 12px;
+      transition: 0.2s ease;
+      width: 100%;
+    }
+
+    .lesson-row:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateX(3px);
+    }
+
+    .lesson-row strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .lesson-row small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .status {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 950;
+      color: white;
+      background: rgba(6, 182, 212, 0.25);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    .status.done {
+      background: rgba(34, 197, 94, 0.20);
+      border-color: rgba(34, 197, 94, 0.34);
+      color: #86EFAC;
+    }
+
+    body.light .status.done {
+      color: #15803D;
+    }
+
+    .unit-progress {
+      margin: 3px 0 14px;
+      height: 8px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .unit-progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+      width: 0;
+      transition: width 0.35s ease;
+    }
+
+    .trial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .trial-card {
+      padding: 22px;
+      transition: 0.25s ease;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trial-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .trial-card h3 {
+      margin: 14px 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .trial-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+
+    .trial-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+
+    .trial-card .btn {
+      margin-top: auto;
+    }
+
+    .integration-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .integration-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .integration-card {
+      padding: 24px;
+    }
+
+    .integration-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+
+    .integration-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .mentor-box {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mentor-box textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      outline: 0;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .mentor-reply {
+      min-height: 80px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      padding: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .mentor-reply strong {
+      color: var(--text);
+    }
+
+    .integration-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .integration-item {
+      display: flex;
+      gap: 12px;
+      padding: 15px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .integration-item b {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .integration-item span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .cta {
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    .cta h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .cta p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 12px 0 0;
+      max-width: 680px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.64);
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-panel {
+      width: min(940px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.18), transparent 34%),
+        linear-gradient(135deg, var(--bg2), var(--bg));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    body.light .modal-panel {
+      background:
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 34%),
+        linear-gradient(135deg, #FFFFFF, #F7F8FF);
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .close {
+      position: sticky;
+      top: 18px;
+      margin-left: auto;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 20px;
+      transform: translate(-16px, 16px);
+    }
+
+    .lesson-header h2 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    .lesson-header p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 13px 0 0;
+    }
+
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .content-box {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.065);
+      margin-bottom: 14px;
+    }
+
+    .content-box h3 {
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .word-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word {
+      padding: 9px 11px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.26);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .example-list {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 18px;
+    }
+
+    .quiz-card {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.055);
+      margin-bottom: 10px;
+    }
+
+    .quiz-card strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-option {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .quiz-option.correct {
+      background: rgba(34, 197, 94, 0.20);
+      border-color: rgba(34, 197, 94, 0.46);
+      color: #86EFAC;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: rgba(251, 113, 133, 0.42);
+      color: #FDA4AF;
+    }
+
+    .quiz-option:disabled {
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+
+    .quiz-result {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 34px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      max-width: 360px;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .integration-grid,
+      .lesson-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .unit-grid,
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-heading,
+      .cta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .filters {
+        justify-content: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .unit-grid,
+      .feature-grid,
+      .trial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .dashboard-top {
+        flex-direction: column;
+      }
+
+      .score-circle {
+        width: 76px;
+        height: 76px;
+      }
+
+      .modal-body {
+        padding: 22px;
+      }
+
+      .close {
+        transform: translate(-12px, 12px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark">LN</span>
+        <span>LinguaNova</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Üstünlüklər</a>
+        <a href="#units">Unitlər</a>
+        <a href="#trials">Sınaq dərsləri</a>
+        <a href="#integrations">İnteqrasiyalar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn icon-btn" id="themeBtn" aria-label="Theme">🌙</button>
+        <a class="btn primary" href="#trials">Pulsuz sınaq</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="container hero">
+      <div>
+        <span class="kicker">🚀 Modern English Learning Platform</span>
+        <h1>
+          İngilis dilini
+          <span class="gradient-text">unitlərlə, testlərlə və AI dəstəyi ilə</span>
+          öyrən.
+        </h1>
+        <p>
+          Hər dərs ayrı unitdədir. Speaking, grammar, vocabulary, listening və mini quizlər
+          bir yerdədir. İstifadəçi progressini görə bilir, sınaq dərslərinə qoşula bilir və
+          interaktiv formada öyrənir.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#units" class="btn primary">Unitlərə başla</a>
+          <a href="#integrations" class="btn secondary">Yeniliklərə bax</a>
+        </div>
+
+        <label class="searchbox" for="quickSearch">
+          <span>🔎</span>
+          <input id="quickSearch" type="search" placeholder="Məsələn: speaking, grammar, past simple, travel..." />
+        </label>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>6</strong>
+            <span>Əsas unit</span>
+          </div>
+          <div class="stat">
+            <strong>18</strong>
+            <span>Dərs</span>
+          </div>
+          <div class="stat">
+            <strong>4</strong>
+            <span>Sınaq dərsi</span>
+          </div>
+          <div class="stat">
+            <strong>AI</strong>
+            <span>Mentor demo</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card glass">
+        <div class="dashboard-top">
+          <div>
+            <h3>Bugünkü öyrənmə panelin</h3>
+            <p id="overallText">0/18 dərs tamamlandı</p>
+          </div>
+          <div class="score-circle" id="scoreCircle" style="--progress: 0%;">
+            <strong id="percentCount">0%</strong>
+          </div>
+        </div>
+
+        <div class="progress-line">
+          <span id="overallBar"></span>
+        </div>
+
+        <div class="today-list">
+          <div class="today-item">
+            <span>Tamamlanan dərs</span>
+            <strong id="completedCount">0</strong>
+          </div>
+          <div class="today-item">
+            <span>Növbəti dərs</span>
+            <strong id="nextLesson">A1: Lesson 1</strong>
+          </div>
+          <div class="today-item">
+            <span>Öyrənmə tipi</span>
+            <strong>Quiz + Speaking + TTS</strong>
+          </div>
+        </div>
+
+        <button class="btn primary full" id="startNextBtn">Növbəti dərsi aç</button>
+        <button class="link-btn" id="resetProgress">Progressi sıfırla</button>
+      </aside>
+    </section>
+
+    <section class="container section" id="features">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">✨ Platforma imkanları</span>
+          <h2>Sadəcə kurs yox, ağıllı öyrənmə təcrübəsi.</h2>
+          <p>
+            Sayt həm vizual olaraq premium görünür, həm də öyrənəni aktiv saxlayan funksiyalarla hazırlanıb.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card glass">
+          <div class="feature-icon">🧭</div>
+          <h3>Unit əsaslı sistem</h3>
+          <p>Hər mövzu ayrıca unitdir. Unit daxilində speaking, grammar, vocabulary və quiz dərsləri var.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon">🎯</div>
+          <h3>Progress izləmə</h3>
+          <p>İstifadəçi bitirdiyi dərsləri görə bilir. Progress brauzerdə avtomatik yadda saxlanır.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon">🔊</div>
+          <h3>Tələffüz dəstəyi</h3>
+          <p>Dərsdəki nümunə cümlələr brauzerin text-to-speech funksiyası ilə ingiliscə səsləndirilir.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon">🧪</div>
+          <h3>Mini quizlər</h3>
+          <p>Hər dərsin sonunda qısa test var. Cavablar dərhal yoxlanılır və düzgün cavab göstərilir.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon">🤖</div>
+          <h3>AI mentor demo</h3>
+          <p>İstifadəçi cümlə yaza bilər, sistem isə sadə grammar tövsiyəsi verir. Real AI API-yə qoşula bilər.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon">🌗</div>
+          <h3>Dark/Light mode</h3>
+          <p>Premium görünüş üçün qaranlıq və açıq tema var. Seçim yadda saxlanılır.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="units">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">📚 Course Library</span>
+          <h2>Unitlər və dərslər</h2>
+          <p>
+            Aşağıdan unit seç, dərsi aç, vocabulary və grammar öyrən, quiz et və dərsi tamamla.
+          </p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Hamısı</button>
+          <button class="filter-btn" data-filter="beginner">Beginner</button>
+          <button class="filter-btn" data-filter="grammar">Grammar</button>
+          <button class="filter-btn" data-filter="speaking">Speaking</button>
+          <button class="filter-btn" data-filter="vocabulary">Vocabulary</button>
+        </div>
+      </div>
+
+      <div class="unit-grid" id="unitGrid"></div>
+    </section>
+
+    <section class="container section" id="trials">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">🎁 Sınaq dərsləri</span>
+          <h2>Pulsuz sınaq dərsləri və demo paketlər</h2>
+          <p>
+            Yeni gələn istifadəçilər üçün level test, speaking demo, pronunciation və IELTS preview bölmələri.
+          </p>
+        </div>
+      </div>
+
+      <div class="trial-grid" id="trialGrid"></div>
+    </section>
+
+    <section class="container section" id="integrations">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">⚡ Yeniliklər və inteqrasiyalar</span>
+          <h2>Gələcək üçün hazır premium sistem.</h2>
+          <p>
+            Bu hissə real layihədə OpenAI, YouTube, Calendly, Telegram, ödəniş və admin panel ilə genişləndirilə bilər.
+          </p>
+        </div>
+      </div>
+
+      <div class="integration-grid">
+        <article class="integration-card glass">
+          <h3>🤖 AI Mentor Demo</h3>
+          <p>
+            Aşağıya ingiliscə cümlə yaz. Demo sistem grammar haqqında sadə tövsiyə verəcək.
+            Real layihədə bunu OpenAI API ilə daha güclü etmək olar.
+          </p>
+
+          <div class="mentor-box">
+            <textarea id="mentorInput" placeholder="Məsələn: I go to school yesterday."></textarea>
+            <button class="btn primary" id="mentorBtn">Cümləni yoxla</button>
+            <div class="mentor-reply" id="mentorReply">
+              Burada mentor cavabı görünəcək.
+            </div>
+          </div>
+        </article>
+
+        <div class="integration-stack">
+          <article class="integration-card glass">
+            <h3>🔌 Hazır inteqrasiya ideyaları</h3>
+
+            <div class="integration-list">
+              <div class="integration-item">
+                <div>📺</div>
+                <div>
+                  <b>YouTube / Vimeo dərs videoları</b>
+                  <span>Hər lesson daxilində video dərs embed etmək olar.</span>
+                </div>
+              </div>
+
+              <div class="integration-item">
+                <div>📅</div>
+                <div>
+                  <b>Calendly / Google Calendar</b>
+                  <span>Sınaq dərsi üçün avtomatik rezervasiya sistemi əlavə etmək olar.</span>
+                </div>
+              </div>
+
+              <div class="integration-item">
+                <div>💬</div>
+                <div>
+                  <b>Telegram / WhatsApp</b>
+                  <span>İstifadəçiləri müəllimlə əlaqəyə yönləndirmək mümkündür.</span>
+                </div>
+              </div>
+
+              <div class="integration-item">
+                <div>💳</div>
+                <div>
+                  <b>Stripe / lokal ödəniş</b>
+                  <span>Premium unitlər və kurs paketləri üçün ödəniş sistemi qoşula bilər.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="integration-card glass">
+            <h3>🔐 Vacib qeyd</h3>
+            <p>
+              Real OpenAI API açarı heç vaxt birbaşa bu HTML faylında saxlanmamalıdır.
+              Bunun üçün ayrıca backend lazımdır: Node.js, Next.js API route və ya serverless function.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta glass">
+        <div>
+          <h2>Bu dizaynı real kurs platformasına çevirə bilərik.</h2>
+          <p>
+            Növbəti addımda login sistemi, admin panel, dərs əlavə etmə paneli, ödəniş sistemi,
+            real AI müəllim və mobil uyğun PWA versiya əlavə edilə bilər.
+          </p>
+        </div>
+        <a class="btn primary" href="#trials">Sınaq dərslərinə bax</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 LinguaNova Academy. Demo website.</span>
+      <span>English units • Trial lessons • AI-ready platform</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-panel">
+      <button class="close" id="closeModal" aria-label="Bağla">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const units = [
+      {
+        id: 1,
+        tag: "A1",
+        level: "Beginner",
+        title: "Unit 1: Introductions & To Be",
+        subtitle: "Özünü təqdim etmək, salamlaşmaq və am/is/are qaydası.",
+        skills: ["Speaking", "Grammar", "Vocabulary"],
+        lessons: [
+          {
+            title: "Lesson 1: Hello! My name is...",
+            type: "Speaking",
+            duration: "15 dəq",
+            vocab: ["hello", "nice to meet you", "first name", "last name", "country"],
+            grammar: "To be: I am, You are, He/She is, We/They are.",
+            examples: ["I am Aysel.", "My name is Murad.", "She is from Azerbaijan."],
+            task: "Özünü 4 cümlə ilə təqdim et və səsli oxu.",
+            quiz: [
+              {
+                q: "Choose the correct sentence:",
+                options: ["I am from Baku.", "I is from Baku.", "I are from Baku."],
+                answer: "I am from Baku."
+              },
+              {
+                q: "“Tanış olduğuma şadam” necə deyilir?",
+                options: ["Nice to meet you", "Good night", "See you later"],
+                answer: "Nice to meet you"
+              }
+            ]
+          },
+          {
+            title: "Lesson 2: Countries and nationalities",
+            type: "Vocabulary",
+            duration: "18 dəq",
+            vocab: ["Azerbaijan", "Turkey", "British", "American", "nationality"],
+            grammar: "Where are you from? I am from Azerbaijan. I am Azerbaijani.",
+            examples: ["Where are you from?", "I am from Turkey.", "He is British."],
+            task: "5 ölkə və 5 milliyyət adı yaz.",
+            quiz: [
+              {
+                q: "Correct answer:",
+                options: ["I am Azerbaijani.", "I am Azerbaijan.", "I Azerbaijani am."],
+                answer: "I am Azerbaijani."
+              },
+              {
+                q: "Question form hansıdır?",
+                options: ["Where are you from?", "Where you are from?", "From where are you?"],
+                answer: "Where are you from?"
+              }
+            ]
+          },
+          {
+            title: "Lesson 3: Mini dialogue",
+            type: "Speaking",
+            duration: "20 dəq",
+            vocab: ["how are you", "fine", "thanks", "and you", "goodbye"],
+            grammar: "Short answers: Yes, I am. No, I am not.",
+            examples: ["How are you?", "I am fine, thanks.", "Are you a student? Yes, I am."],
+            task: "6 sətirlik sadə dialoq yaz və oxu.",
+            quiz: [
+              {
+                q: "“Necəsən?” ingiliscə necədir?",
+                options: ["How are you?", "Who are you?", "Where are you?"],
+                answer: "How are you?"
+              },
+              {
+                q: "Short answer seç:",
+                options: ["Yes, I am.", "Yes, I is.", "Yes, I are."],
+                answer: "Yes, I am."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        tag: "A1-A2",
+        level: "Beginner",
+        title: "Unit 2: Daily Routines & Present Simple",
+        subtitle: "Gündəlik rutinlər, Present Simple və frequency adverbs.",
+        skills: ["Grammar", "Vocabulary", "Speaking"],
+        lessons: [
+          {
+            title: "Lesson 1: My daily routine",
+            type: "Vocabulary",
+            duration: "18 dəq",
+            vocab: ["wake up", "brush teeth", "have breakfast", "go to work", "sleep"],
+            grammar: "Present Simple: I wake up at 7. She wakes up at 7.",
+            examples: ["I wake up early.", "She goes to school.", "We have dinner at 8."],
+            task: "Gündəlik rutinin haqqında 6 cümlə yaz.",
+            quiz: [
+              {
+                q: "Correct sentence:",
+                options: ["She goes to school.", "She go to school.", "She going to school."],
+                answer: "She goes to school."
+              },
+              {
+                q: "“Səhər yeməyi yemək” necədir?",
+                options: ["have breakfast", "take breakfast", "make breakfasting"],
+                answer: "have breakfast"
+              }
+            ]
+          },
+          {
+            title: "Lesson 2: Always, usually, sometimes",
+            type: "Grammar",
+            duration: "17 dəq",
+            vocab: ["always", "usually", "often", "sometimes", "never"],
+            grammar: "Frequency adverbs usually come before the main verb: I usually study at night.",
+            examples: ["I always drink water.", "He often plays football.", "They never smoke."],
+            task: "Always, usually, sometimes ilə 5 cümlə qur.",
+            quiz: [
+              {
+                q: "Correct word order:",
+                options: ["I usually study English.", "I study usually English.", "Usually I English study."],
+                answer: "I usually study English."
+              },
+              {
+                q: "Never nə deməkdir?",
+                options: ["heç vaxt", "bəzən", "tez-tez"],
+                answer: "heç vaxt"
+              }
+            ]
+          },
+          {
+            title: "Lesson 3: Present Simple questions",
+            type: "Grammar",
+            duration: "20 dəq",
+            vocab: ["do", "does", "work", "study", "live"],
+            grammar: "Questions: Do you work? Does she study? Short answers: Yes, I do. No, she does not.",
+            examples: ["Do you speak English?", "Does he live in Baku?", "No, she does not."],
+            task: "Do/Does ilə 6 sual yaz.",
+            quiz: [
+              {
+                q: "Correct question:",
+                options: ["Does she study English?", "Do she study English?", "Does she studies English?"],
+                answer: "Does she study English?"
+              },
+              {
+                q: "Short answer:",
+                options: ["Yes, I do.", "Yes, I does.", "Yes, I am do."],
+                answer: "Yes, I do."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        tag: "A2",
+        level: "Elementary",
+        title: "Unit 3: Past Simple Stories",
+        subtitle: "Keçmiş zamanda hadisələri danışmaq və qısa hekayələr qurmaq.",
+        skills: ["Grammar", "Speaking", "Vocabulary"],
+        lessons: [
+          {
+            title: "Lesson 1: Regular verbs",
+            type: "Grammar",
+            duration: "19 dəq",
+            vocab: ["visited", "played", "watched", "cleaned", "worked"],
+            grammar: "Past Simple regular verbs: verb + ed. I visited my friend yesterday.",
+            examples: ["I watched a movie.", "She cleaned her room.", "They worked late."],
+            task: "Dünən etdiyin 5 işi Past Simple ilə yaz.",
+            quiz: [
+              {
+                q: "Correct sentence:",
+                options: ["I watched TV yesterday.", "I watch TV yesterday.", "I watching TV yesterday."],
+                answer: "I watched TV yesterday."
+              },
+              {
+                q: "Play felinin Past Simple forması:",
+                options: ["played", "plays", "playing"],
+                answer: "played"
+              }
+            ]
+          },
+          {
+            title: "Lesson 2: Irregular verbs",
+            type: "Vocabulary",
+            duration: "22 dəq",
+            vocab: ["went", "saw", "ate", "bought", "came"],
+            grammar: "Irregular verbs change form: go - went, see - saw, eat - ate.",
+            examples: ["I went to the park.", "He saw a film.", "We ate pizza."],
+            task: "5 irregular verb ilə cümlə qur.",
+            quiz: [
+              {
+                q: "Go felinin keçmiş forması:",
+                options: ["went", "goed", "goes"],
+                answer: "went"
+              },
+              {
+                q: "Correct sentence:",
+                options: ["She ate dinner.", "She eated dinner.", "She eat dinner yesterday."],
+                answer: "She ate dinner."
+              }
+            ]
+          },
+          {
+            title: "Lesson 3: Tell a short story",
+            type: "Speaking",
+            duration: "25 dəq",
+            vocab: ["yesterday", "last week", "then", "after that", "finally"],
+            grammar: "Story order: First, then, after that, finally.",
+            examples: ["First, I woke up early.", "Then, I went to work.", "Finally, I came home."],
+            task: "Keçən həftə haqqında 7 cümləlik hekayə danış.",
+            quiz: [
+              {
+                q: "Story connector hansıdır?",
+                options: ["after that", "beautiful", "quickly blue"],
+                answer: "after that"
+              },
+              {
+                q: "Correct Past Simple sentence:",
+                options: ["I came home late.", "I come home late yesterday.", "I coming home late."],
+                answer: "I came home late."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        tag: "A2-B1",
+        level: "Pre-Intermediate",
+        title: "Unit 4: Future Plans & Goals",
+        subtitle: "Gələcək planlar, going to, will və şəxsi hədəflər haqqında danışmaq.",
+        skills: ["Grammar", "Speaking", "Vocabulary"],
+        lessons: [
+          {
+            title: "Lesson 1: Going to plans",
+            type: "Grammar",
+            duration: "18 dəq",
+            vocab: ["plan", "goal", "next week", "tomorrow", "soon"],
+            grammar: "Be going to: I am going to study tonight.",
+            examples: ["I am going to learn English.", "She is going to travel.", "We are going to start soon."],
+            task: "Bu həftə üçün 5 plan yaz.",
+            quiz: [
+              {
+                q: "Correct sentence:",
+                options: ["I am going to study.", "I going to study.", "I am go to study."],
+                answer: "I am going to study."
+              },
+              {
+                q: "Tomorrow nə deməkdir?",
+                options: ["sabah", "dünən", "keçən il"],
+                answer: "sabah"
+              }
+            ]
+          },
+          {
+            title: "Lesson 2: Will for decisions",
+            type: "Grammar",
+            duration: "17 dəq",
+            vocab: ["I will", "decision", "promise", "maybe", "probably"],
+            grammar: "Will: quick decisions, promises and predictions. I will help you.",
+            examples: ["I will call you later.", "She will probably win.", "We will not be late."],
+            task: "Will ilə 5 prediction yaz.",
+            quiz: [
+              {
+                q: "Correct negative:",
+                options: ["I will not be late.", "I not will be late.", "I will no late."],
+                answer: "I will not be late."
+              },
+              {
+                q: "Will daha çox nə üçün işlənir?",
+                options: ["quick decision", "past story", "completed action yesterday"],
+                answer: "quick decision"
+              }
+            ]
+          },
+          {
+            title: "Lesson 3: My English goals",
+            type: "Speaking",
+            duration: "23 dəq",
+            vocab: ["fluently", "improve", "practice", "confidence", "challenge"],
+            grammar: "I want to... / I need to... / My goal is to...",
+            examples: ["I want to speak fluently.", "I need to practice every day.", "My goal is to pass IELTS."],
+            task: "İngilis dili hədəflərin haqqında 8 cümlə yaz.",
+            quiz: [
+              {
+                q: "Correct structure:",
+                options: ["I want to improve.", "I want improve.", "I want improving."],
+                answer: "I want to improve."
+              },
+              {
+                q: "Confidence nə deməkdir?",
+                options: ["özgüvən", "narahatlıq", "imtahan"],
+                answer: "özgüvən"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        tag: "B1",
+        level: "Intermediate",
+        title: "Unit 5: Travel & Restaurant Speaking",
+        subtitle: "Səyahət, hotel, restoran və real həyatda istifadə olunan ifadələr.",
+        skills: ["Speaking", "Vocabulary", "Listening"],
+        lessons: [
+          {
+            title: "Lesson 1: At the airport",
+            type: "Speaking",
+            duration: "20 dəq",
+            vocab: ["boarding pass", "luggage", "gate", "flight", "passport"],
+            grammar: "Polite questions: Could you help me? Where is gate 12?",
+            examples: ["Could you help me, please?", "Where is the gate?", "Here is my passport."],
+            task: "Airportda 8 sətirlik dialoq qur.",
+            quiz: [
+              {
+                q: "Boarding pass nədir?",
+                options: ["uçuş kartı", "menyu", "otel açarı"],
+                answer: "uçuş kartı"
+              },
+              {
+                q: "Polite question hansıdır?",
+                options: ["Could you help me?", "Help me now.", "You help?"],
+                answer: "Could you help me?"
+              }
+            ]
+          },
+          {
+            title: "Lesson 2: At the restaurant",
+            type: "Speaking",
+            duration: "21 dəq",
+            vocab: ["menu", "starter", "main course", "bill", "reservation"],
+            grammar: "I would like... / Could I have...?",
+            examples: ["I would like a coffee.", "Could I have the menu, please?", "Can we have the bill?"],
+            task: "Restoranda sifariş dialoqu yaz.",
+            quiz: [
+              {
+                q: "Correct polite order:",
+                options: ["Could I have the menu, please?", "Give menu.", "Menu me."],
+                answer: "Could I have the menu, please?"
+              },
+              {
+                q: "Bill nə deməkdir?",
+                options: ["hesab", "qapı", "çanta"],
+                answer: "hesab"
+              }
+            ]
+          },
+          {
+            title: "Lesson 3: Hotel check-in",
+            type: "Speaking",
+            duration: "22 dəq",
+            vocab: ["reservation", "single room", "double room", "check-in", "key card"],
+            grammar: "I have a reservation under the name...",
+            examples: ["I have a reservation.", "Can I check in now?", "Is breakfast included?"],
+            task: "Hotel check-in üçün 8 cümləlik dialoq qur.",
+            quiz: [
+              {
+                q: "Reservation nədir?",
+                options: ["rezervasiya", "səhər yeməyi", "pasport"],
+                answer: "rezervasiya"
+              },
+              {
+                q: "Correct sentence:",
+                options: ["I have a reservation.", "I has a reservation.", "I having reservation."],
+                answer: "I have a reservation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        tag: "B1-B2",
+        level: "Intermediate",
+        title: "Unit 6: Grammar Mastery",
+        subtitle: "Modal verbs, conditionals və daha təbii cümlə qurmaq.",
+        skills: ["Grammar", "Speaking", "Writing"],
+        lessons: [
+          {
+            title: "Lesson 1: Modal verbs",
+            type: "Grammar",
+            duration: "24 dəq",
+            vocab: ["can", "could", "should", "must", "might"],
+            grammar: "Modal + base verb: You should study. She can swim. They must leave.",
+            examples: ["You should practice daily.", "I can speak English.", "It might rain tomorrow."],
+            task: "Should, must, might ilə 6 cümlə yaz.",
+            quiz: [
+              {
+                q: "Correct sentence:",
+                options: ["You should study.", "You should to study.", "You should studying."],
+                answer: "You should study."
+              },
+              {
+                q: "Might nə deməkdir?",
+                options: ["ola bilər", "mütləq", "bacarmaq"],
+                answer: "ola bilər"
+              }
+            ]
+          },
+          {
+            title: "Lesson 2: First conditional",
+            type: "Grammar",
+            duration: "25 dəq",
+            vocab: ["if", "will", "condition", "result", "unless"],
+            grammar: "If + Present Simple, will + verb: If I study, I will improve.",
+            examples: ["If it rains, I will stay home.", "If you practice, you will speak better.", "Unless you hurry, you will be late."],
+            task: "If ilə 5 real şərt cümləsi yaz.",
+            quiz: [
+              {
+                q: "Correct first conditional:",
+                options: ["If I study, I will improve.", "If I will study, I improve.", "If I studied, I will improving."],
+                answer: "If I study, I will improve."
+              },
+              {
+                q: "Unless nə deməkdir?",
+                options: ["əgər ... etməsə", "çünki", "buna görə"],
+                answer: "əgər ... etməsə"
+              }
+            ]
+          },
+          {
+            title: "Lesson 3: Giving opinions",
+            type: "Speaking",
+            duration: "26 dəq",
+            vocab: ["in my opinion", "I believe", "however", "on the other hand", "because"],
+            grammar: "Opinion structure: I believe that... because...",
+            examples: ["In my opinion, English is useful.", "I believe that practice is important.", "However, grammar is also necessary."],
+            task: "Technology və education mövzusunda 100 sözlük fikir yaz.",
+            quiz: [
+              {
+                q: "Opinion phrase hansıdır?",
+                options: ["In my opinion", "At the airport", "Last night"],
+                answer: "In my opinion"
+              },
+              {
+                q: "Because nə üçün işlənir?",
+                options: ["səbəb göstərmək üçün", "zaman göstərmək üçün", "sual vermək üçün"],
+                answer: "səbəb göstərmək üçün"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const trials = [
+      {
+        id: "level-test",
+        badge: "Pulsuz",
+        title: "Sınaq dərsi: Level Test",
+        duration: "20 dəq",
+        desc: "A1-dən B2-yə qədər səviyyəni təxmin edən mini test və müəllim yönləndirməsi.",
+        bullets: ["A1-B2 yoxlama", "Grammar + vocabulary", "Nəticəyə görə unit tövsiyəsi"]
+      },
+      {
+        id: "speaking-demo",
+        badge: "Demo",
+        title: "Speaking Demo Class",
+        duration: "25 dəq",
+        desc: "Real danışıq dərsi formatını görmək üçün qısa speaking session.",
+        bullets: ["Self-introduction", "Daily questions", "Pronunciation feedback"]
+      },
+      {
+        id: "pronunciation",
+        badge: "Mini",
+        title: "Pronunciation Lab",
+        duration: "18 dəq",
+        desc: "Ən çox səhv tələffüz olunan səslər və sözlər üzrə mini dərs.",
+        bullets: ["TH sound", "Word stress", "Shadowing exercise"]
+      },
+      {
+        id: "ielts-preview",
+        badge: "Preview",
+        title: "IELTS Writing Preview",
+        duration: "30 dəq",
+        desc: "IELTS writing task strukturunu anlamaq üçün giriş dərsi.",
+        bullets: ["Essay structure", "Useful phrases", "Band improvement tips"]
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      search: ""
+    };
+
+    const completed = new Set(JSON.parse(localStorage.getItem("completedLessons") || "[]"));
+
+    const unitGrid = document.getElementById("unitGrid");
+    const trialGrid = document.getElementById("trialGrid");
+    const modal = document.getElementById("modal");
+    const modalBody = document.getElementById("modalBody");
+    const toastEl = document.getElementById("toast");
+
+    let nextLessonPointer = null;
+
+    function esc(value) {
+      const map = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+
+      return String(value).replace(/[&<>"']/g, (m) => map[m]);
+    }
+
+    function lessonId(unitId, lessonIndex) {
+      return `u${unitId}-l${lessonIndex}`;
+    }
+
+    function getAllLessonIds() {
+      return units.flatMap((unit) => unit.lessons.map((_, index) => lessonId(unit.id, index)));
+    }
+
+    function getNextLesson() {
+      for (const unit of units) {
+        for (let index = 0; index < unit.lessons.length; index++) {
+          const id = lessonId(unit.id, index);
+          if (!completed.has(id)) {
+            return {
+              unit,
+              lesson: unit.lessons[index],
+              index
+            };
+          }
+        }
+      }
+
+      return null;
+    }
+
+    function unitProgress(unit) {
+      const done = unit.lessons.filter((_, index) => completed.has(lessonId(unit.id, index))).length;
+      return Math.round((done / unit.lessons.length) * 100);
+    }
+
+    function renderUnits() {
+      const query = state.search.trim().toLowerCase();
+
+      const filtered = units.filter((unit) => {
+        const haystack = [
+          unit.tag,
+          unit.level,
+          unit.title,
+          unit.subtitle,
+          unit.skills.join(" "),
+          unit.lessons.map((lesson) => [
+            lesson.title,
+            lesson.type,
+            lesson.vocab.join(" "),
+            lesson.grammar,
+            lesson.task
+          ].join(" ")).join(" ")
+        ].join(" ").toLowerCase();
+
+        const filterOk = state.filter === "all" || haystack.includes(state.filter.toLowerCase());
+        const searchOk = !query || haystack.includes(query);
+
+        return filterOk && searchOk;
+      });
+
+      if (!filtered.length) {
+        unitGrid.innerHTML = `
+          <div class="empty-state glass">
+            <h3>Nəticə tapılmadı</h3>
+            <p>Başqa açar söz yoxla: speaking, grammar, travel, past simple və s.</p>
+          </div>
+        `;
+        return;
+      }
+
+      unitGrid.innerHTML = filtered.map((unit) => {
+        const progress = unitProgress(unit);
+
+        const lessonsHtml = unit.lessons.map((lesson, index) => {
+          const id = lessonId(unit.id, index);
+          const done = completed.has(id);
+
+          return `
+            <button class="lesson-row" onclick="openLesson(${unit.id}, ${index})">
+              <span>
+                <strong>${esc(lesson.title)}</strong>
+                <small>${esc(lesson.type)} • ${esc(lesson.duration)}</small>
+              </span>
+              <span class="status ${done ? "done" : ""}">${done ? "✓ Bitdi" : "Aç"}</span>
+            </button>
+          `;
+        }).join("");
+
+        const chips = unit.skills.map((skill) => `<span class="chip">${esc(skill)}</span>`).join("");
+
+        return `
+          <article class="unit-card glass">
+            <div class="unit-meta">
+              <span class="tag">${esc(unit.tag)}</span>
+              <span class="level">${esc(unit.level)}</span>
+            </div>
+
+            <h3>${esc(unit.title)}</h3>
+            <p>${esc(unit.subtitle)}</p>
+
+            <div class="chips">${chips}</div>
+
+            <div class="unit-progress" title="${progress}% tamamlandı">
+              <span style="width:${progress}%"></span>
+            </div>
+
+            <div class="lesson-list">${lessonsHtml}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTrials() {
+      trialGrid.innerHTML = trials.map((trial) => `
+        <article class="trial-card glass">
+          <span class="tag">${esc(trial.badge)} • ${esc(trial.duration)}</span>
+          <h3>${esc(trial.title)}</h3>
+          <p>${esc(trial.desc)}</p>
+          <ul>
+            ${trial.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+          <button class="btn primary" onclick="openTrial('${esc(trial.id)}')">Sınaq dərsini aç</button>
+        </article>
+      `).join("");
+    }
+
+    function showModal(html) {
+      modalBody.innerHTML = html;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      modalBody.innerHTML = "";
+    }
+
+    function openLesson(unitId, lessonIndex) {
+      const unit = units.find((item) => item.id === unitId);
+      if (!unit) return;
+
+      const lesson = unit.lessons[lessonIndex];
+      const id = lessonId(unitId, lessonIndex);
+      const done = completed.has(id);
+
+      const vocab = lesson.vocab.map((word) => `<span class="word">${esc(word)}</span>`).join("");
+      const examples = lesson.examples.map((example) => `<li>${esc(example)}</li>`).join("");
+
+      showModal(`
+        <div class="lesson-header">
+          <span class="kicker">📘 ${esc(unit.tag)} • ${esc(unit.level)} • ${esc(lesson.type)}</span>
+          <h2>${esc(lesson.title)}</h2>
+          <p>${esc(unit.subtitle)}</p>
+        </div>
+
+        <div class="lesson-layout">
+          <div>
+            <div class="content-box">
+              <h3>📚 Vocabulary</h3>
+              <div class="word-list">${vocab}</div>
+            </div>
+
+            <div class="content-box">
+              <h3>🧠 Grammar Focus</h3>
+              <p style="color: var(--muted); line-height: 1.7; margin: 0;">${esc(lesson.grammar)}</p>
+            </div>
+
+            <div class="content-box">
+              <h3>✍️ Tapşırıq</h3>
+              <p style="color: var(--muted); line-height: 1.7; margin: 0;">${esc(lesson.task)}</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="content-box">
+              <h3>🔊 Example sentences</h3>
+              <ol class="example-list">${examples}</ol>
+              <button class="btn small secondary" id="speakBtn">Cümlələri səsləndir</button>
+            </div>
+
+            <div class="content-box">
+              <h3>🧪 Mini Quiz</h3>
+              <div id="quizArea"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn primary" id="completeBtn">${done ? "Dərs artıq tamamlanıb" : "Dərsi tamamla"}</button>
+          <button class="btn secondary" id="closeLessonBtn">Bağla</button>
+        </div>
+      `);
+
+      renderQuiz(lesson.quiz);
+
+      document.getElementById("speakBtn").addEventListener("click", () => {
+        speakEnglish(lesson.examples.join(". "));
+      });
+
+      document.getElementById("completeBtn").addEventListener("click", () => {
+        completeLesson(id);
+      });
+
+      document.getElementById("closeLessonBtn").addEventListener("click", closeModal);
+    }
+
+    function renderQuiz(quiz) {
+      const area = document.getElementById("quizArea");
+
+      area.innerHTML = quiz.map((item, index) => `
+        <div class="quiz-card" data-q="${index}">
+          <strong>${index + 1}. ${esc(item.q)}</strong>
+          <div class="quiz-options">
+            ${item.options.map((option) => `
+              <button class="quiz-option" data-q="${index}" data-answer="${esc(option)}">${esc(option)}</button>
+            `).join("")}
+          </div>
+          <div class="quiz-result"></div>
+        </div>
+      `).join("");
+
+      area.querySelectorAll(".quiz-option").forEach((button) => {
+        button.addEventListener("click", () => {
+          const index = Number(button.dataset.q);
+          const answer = button.dataset.answer;
+          const correct = quiz[index].answer;
+          const card = area.querySelector(`.quiz-card[data-q="${index}"]`);
+          const result = card.querySelector(".quiz-result");
+
+          card.querySelectorAll(".quiz-option").forEach((btn) => {
+            btn.disabled = true;
+            if (btn.dataset.answer === correct) {
+              btn.classList.add("correct");
+            }
+          });
+
+          if (answer === correct) {
+            result.innerHTML = "✅ Düzgün cavab!";
+          } else {
+            button.classList.add("wrong");
+            result.innerHTML = `❌ Düzgün cavab: <strong>${esc(correct)}</strong>`;
+          }
+        });
+      });
+    }
+
+    function openTrial(id) {
+      const trial = trials.find((item) => item.id === id);
+      if (!trial) return;
+
+      showModal(`
+        <div class="lesson-header">
+          <span class="kicker">🎁 ${esc(trial.badge)} • ${esc(trial.duration)}</span>
+          <h2>${esc(trial.title)}</h2>
+          <p>${esc(trial.desc)}</p>
+        </div>
+
+        <div class="lesson-layout">
+          <div class="content-box">
+            <h3>Bu sınaq dərsində nə var?</h3>
+            <ol class="example-list">
+              ${trial.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}
+            </ol>
+          </div>
+
+          <div class="content-box">
+            <h3>Premium inteqrasiya üçün hazırdır</h3>
+            <p style="color: var(--muted); line-height: 1.7;">
+              Buraya real layihədə YouTube video, Zoom linki, Calendly rezervasiya,
+              Telegram bot və ya WhatsApp əlaqə düyməsi əlavə etmək olar.
+            </p>
+            <div class="modal-actions">
+              <button class="btn primary" id="bookTrialBtn">Demo qeydiyyat</button>
+              <button class="btn secondary" id="closeTrialBtn">Bağla</button>
+            </div>
+          </div>
+        </div>
+      `);
+
+      document.getElementById("bookTrialBtn").addEventListener("click", () => {
+        toast("Demo qeydiyyat qəbul edildi. Real saytda bu düymə Calendly və ya WhatsApp-a qoşula bilər.");
+      });
+
+      document.getElementById("closeTrialBtn").addEventListener("click", closeModal);
+    }
+
+    function completeLesson(id) {
+      completed.add(id);
+      localStorage.setItem("completedLessons", JSON.stringify([...completed]));
+      updateProgress();
+      renderUnits();
+      toast("Əla! Dərs tamamlandı və progress yadda saxlandı.");
+      closeModal();
+    }
+
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) {
+        toast("Bu brauzerdə səsləndirmə funksiyası dəstəklənmir.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.88;
+      utterance.pitch = 1;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function updateProgress() {
+      const allIds = getAllLessonIds();
+      const done = allIds.filter((id) => completed.has(id)).length;
+      const total = allIds.length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("overallText").textContent = `${done}/${total} dərs tamamlandı`;
+      document.getElementById("completedCount").textContent = done;
+      document.getElementById("percentCount").textContent = `${percent}%`;
+      document.getElementById("overallBar").style.width = `${percent}%`;
+      document.getElementById("scoreCircle").style.setProperty("--progress", `${percent}%`);
+
+      nextLessonPointer = getNextLesson();
+
+      document.getElementById("nextLesson").textContent = nextLessonPointer
+        ? `${nextLessonPointer.unit.tag}: ${nextLessonPointer.lesson.title}`
+        : "Təbriklər! Hamısı bitdi.";
+    }
+
+    function toast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 3200);
+    }
+
+    document.getElementById("quickSearch").addEventListener("input", (event) => {
+      state.search = event.target.value;
+      renderUnits();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        state.filter = button.dataset.filter;
+        renderUnits();
+      });
+    });
+
+    document.getElementById("startNextBtn").addEventListener("click", () => {
+      if (!nextLessonPointer) {
+        toast("Bütün dərslər tamamlanıb. Progressi sıfırlayıb yenidən başlaya bilərsən.");
+        return;
+      }
+
+      openLesson(nextLessonPointer.unit.id, nextLessonPointer.index);
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      const ok = confirm("Progressi sıfırlamaq istəyirsən?");
+      if (!ok) return;
+
+      completed.clear();
+      localStorage.removeItem("completedLessons");
+      updateProgress();
+      renderUnits();
+      toast("Progress sıfırlandı.");
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isLight ? "☀️" : "🌙";
+    });
+
+    document.getElementById("mentorBtn").addEventListener("click", () => {
+      const input = document.getElementById("mentorInput").value.trim();
+      const reply = document.getElementById("mentorReply");
+
+      if (!input) {
+        reply.innerHTML = "Zəhmət olmasa yoxlamaq üçün bir cümlə yaz.";
+        return;
+      }
+
+      const lower = input.toLowerCase();
+      const tips = [];
+
+      if (lower.includes("yesterday") && /\bgo\b/.test(lower)) {
+        tips.push("<strong>Past Simple:</strong> “yesterday” ilə “go” yox, “went” istifadə olunur. Məsələn: <em>I went to school yesterday.</em>");
+      }
+
+      if (/\bhe go\b/.test(lower) || /\bshe go\b/.test(lower) || /\bit go\b/.test(lower)) {
+        tips.push("<strong>Present Simple:</strong> he/she/it ilə felə -s əlavə olunur: <em>She goes to school.</em>");
+      }
+
+      if (lower.includes("should to")) {
+        tips.push("<strong>Modal verb:</strong> “should” sözündən sonra “to” gəlmir: <em>You should study.</em>");
+      }
+
+      if (lower.includes("i am go")) {
+        tips.push("<strong>Going to:</strong> Plan üçün belə yaz: <em>I am going to study.</em>");
+      }
+
+      if (!tips.length) {
+        tips.push("<strong>Yaxşı başlanğıcdır!</strong> İndi subject-verb agreement, zaman və söz sırasını yoxla. Daha dəqiq AI yoxlama üçün bu bölmə OpenAI API-yə qoşula bilər.");
+      }
+
+      reply.innerHTML = tips.map((tip) => `<div style="margin-bottom: 10px;">${tip}</div>`).join("");
+    });
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+      document.body.classList.add("light");
+      document.getElementById("themeBtn").textContent = "☀️";
+    }
+
+    renderUnits();
+    renderTrials();
+    updateProgress();
+  </script>
+</body>
+</html>
